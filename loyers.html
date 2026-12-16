@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Manager | Loyers et paiements</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">B</div>
+            <div>
+                <h2>BUILDING</h2>
+                <span>MANAGER</span>
+            </div>
+        </div>
+
+        <div class="menu-title">MENU PRINCIPAL</div>
+
+        <nav class="navigation">
+            <a href="../index.html" class="nav-link"><span>▦</span> Tableau de bord</a>
+            <a href="batiments.html" class="nav-link"><span>🏢</span> Bâtiments</a>
+            <a href="occupants.html" class="nav-link"><span>👥</span> Occupants</a>
+            <a href="loyers.html" class="nav-link active"><span>💰</span> Loyers et paiements</a>
+            <a href="equipements.html" class="nav-link"><span>🛠️</span> Équipements</a>
+            <a href="maintenance.html" class="nav-link"><span>🔧</span> Maintenance</a>
+            <a href="depenses.html" class="nav-link"><span>📊</span> Dépenses</a>
+            <a href="rapports.html" class="nav-link"><span>📑</span> Rapports</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-avatar">BM</div>
+            <div>
+                <strong>Administrateur</strong>
+                <small>Gestionnaire</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Gestion des loyers</h1>
+                <p>Suivez les paiements et les loyers impayés.</p>
+            </div>
+        </header>
+
+        <section class="page-banner">
+            <div>
+                <h2>Suivi des loyers et paiements</h2>
+                <p>Gardez le contrôle sur les recettes locatives de vos bâtiments.</p>
+            </div>
+            <span>💰</span>
+        </section>
+
+        <!-- STATISTIQUES -->
+
+        <section class="stats-grid building-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon green">💵</div>
+                <div>
+                    <p>Total encaissé</p>
+                    <h2 id="totalEncaisse">0 GNF</h2>
+                    <small>Montant reçu</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⏳</div>
+                <div>
+                    <p>Reste à payer</p>
+                    <h2 id="totalRestant">0 GNF</h2>
+                    <small>Montant non réglé</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">⚠️</div>
+                <div>
+                    <p>Loyers en retard</p>
+                    <h2 id="nombreRetards">0</h2>
+                    <small>Échéances dépassées</small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- FORMULAIRE -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <h3 id="titreFormulaireLoyer">Enregistrer un loyer</h3>
+            </div>
+
+            <form id="formLoyer">
+
+                <input type="hidden" id="loyerId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="occupantLoyer">Occupant *</label>
+                        <select id="occupantLoyer" required>
+                            <option value="">Sélectionner un occupant</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="periodeLoyer">Mois concerné *</label>
+                        <input type="month" id="periodeLoyer" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="montantDu">Montant du loyer (GNF) *</label>
+                        <input type="number" id="montantDu" min="1" placeholder="Ex : 1500000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="montantPaye">Montant payé (GNF) *</label>
+                        <input type="number" id="montantPaye" min="0" placeholder="Ex : 1000000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateEcheance">Date d'échéance *</label>
+                        <input type="date" id="dateEcheance" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="datePaiement">Date du paiement</label>
+                        <input type="date" id="datePaiement">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modePaiement">Mode de paiement</label>
+                        <select id="modePaiement">
+                            <option value="">Choisir un mode</option>
+                            <option value="Espèces">Espèces</option>
+                            <option value="Orange Money">Orange Money</option>
+                            <option value="Virement bancaire">Virement bancaire</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="primary-button" id="boutonLoyer">
+                        Enregistrer le loyer
+                    </button>
+
+                    <button type="button" class="secondary-button" id="annulerLoyer" hidden>
+                        Annuler
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- LISTE DES PAIEMENTS -->
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Historique des loyers</h3>
+                    <p>Consultez tous les paiements enregistrés.</p>
+                </div>
+
+                <span class="result-count" id="compteurLoyers">0 loyer</span>
+            </div>
+
+            <div class="search-box">
+                <input type="search" id="rechercheLoyer"
+                       placeholder="Rechercher un occupant ou un mois...">
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Occupant</th>
+                            <th>Période</th>
+                            <th>Montant dû</th>
+                            <th>Montant payé</th>
+                            <th>Reste</th>
+                            <th>Échéance</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tableauLoyers"></tbody>
+                </table>
+
+                <p id="messageLoyersVide" class="empty-message">
+                    Aucun loyer enregistré pour le moment.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 Building Manager — Gestion immobilière.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

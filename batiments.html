@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Manager | Bâtiments</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">B</div>
+            <div>
+                <h2>BUILDING</h2>
+                <span>MANAGER</span>
+            </div>
+        </div>
+
+        <div class="menu-title">MENU PRINCIPAL</div>
+
+        <nav class="navigation">
+            <a href="../index.html" class="nav-link"><span>▦</span> Tableau de bord</a>
+            <a href="batiments.html" class="nav-link active"><span>🏢</span> Bâtiments</a>
+            <a href="occupants.html" class="nav-link"><span>👥</span> Occupants</a>
+            <a href="loyers.html" class="nav-link"><span>💰</span> Loyers et paiements</a>
+            <a href="equipements.html" class="nav-link"><span>🛠️</span> Équipements</a>
+            <a href="maintenance.html" class="nav-link"><span>🔧</span> Maintenance</a>
+            <a href="depenses.html" class="nav-link"><span>📊</span> Dépenses</a>
+            <a href="rapports.html" class="nav-link"><span>📑</span> Rapports</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-avatar">BM</div>
+            <div>
+                <strong>Administrateur</strong>
+                <small>Gestionnaire</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Gestion des bâtiments</h1>
+                <p>Enregistrez et gérez votre patrimoine immobilier.</p>
+            </div>
+        </header>
+
+        <section class="page-banner">
+            <div>
+                <h2>Votre patrimoine immobilier</h2>
+                <p>Centralisez toutes les informations relatives à vos bâtiments.</p>
+            </div>
+            <span>🏢</span>
+        </section>
+
+        <section class="stats-grid building-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">🏢</div>
+                <div>
+                    <p>Total bâtiments</p>
+                    <h2 id="nombreBatiments">0</h2>
+                    <small>Bâtiments enregistrés</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">🏠</div>
+                <div>
+                    <p>Total logements</p>
+                    <h2 id="nombreLogements">0</h2>
+                    <small>Logements déclarés</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">🏗️</div>
+                <div>
+                    <p>En construction</p>
+                    <h2 id="nombreConstruction">0</h2>
+                    <small>Bâtiments concernés</small>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel building-form-panel">
+
+            <div class="panel-header">
+                <h3 id="titreFormulaire">Ajouter un bâtiment</h3>
+            </div>
+
+            <form id="formBatiment">
+
+                <input type="hidden" id="batimentId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="nomBatiment">Nom du bâtiment *</label>
+                        <input type="text" id="nomBatiment" placeholder="Ex : Résidence Les Palmiers" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adresseBatiment">Adresse *</label>
+                        <input type="text" id="adresseBatiment" placeholder="Ex : Ratoma, Conakry" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="typeBatiment">Type de bâtiment *</label>
+                        <select id="typeBatiment" required>
+                            <option value="">Choisir un type</option>
+                            <option value="Résidentiel">Résidentiel</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Bureau">Bureau</option>
+                            <option value="Mixte">Mixte</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombreEtages">Nombre d'étages *</label>
+                        <input type="number" id="nombreEtages" min="0" placeholder="Ex : 4" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombreLogementsBatiment">Nombre de logements *</label>
+                        <input type="number" id="nombreLogementsBatiment" min="0" placeholder="Ex : 12" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="statutBatiment">Statut *</label>
+                        <select id="statutBatiment" required>
+                            <option value="">Choisir un statut</option>
+                            <option value="Opérationnel">Opérationnel</option>
+                            <option value="En construction">En construction</option>
+                            <option value="En rénovation">En rénovation</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button" id="boutonEnregistrer">
+                        Enregistrer le bâtiment
+                    </button>
+
+                    <button type="button" class="secondary-button" id="boutonAnnuler" hidden>
+                        Annuler
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="panel building-list-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Liste des bâtiments</h3>
+                    <p>Consultez et gérez vos bâtiments enregistrés.</p>
+                </div>
+
+                <span class="result-count" id="compteurResultats">0 bâtiment</span>
+            </div>
+
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="rechercheBatiment"
+                    placeholder="Rechercher un bâtiment, une adresse ou un type..."
+                >
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Adresse</th>
+                            <th>Type</th>
+                            <th>Étages</th>
+                            <th>Logements</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tableauBatiments"></tbody>
+                </table>
+
+                <p id="messageVide" class="empty-message">
+                    Aucun bâtiment enregistré pour le moment.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 Building Manager — Gestion immobilière.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

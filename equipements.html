@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des équipements | Building Manager</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>BUILDING<br>MANAGER</h2>
+
+        <nav>
+            <a href="../index.html">🏠 Tableau de bord</a>
+            <a href="batiments.html">🏢 Bâtiments</a>
+            <a href="occupants.html">👥 Occupants</a>
+            <a href="loyers.html">💰 Loyers et paiements</a>
+            <a href="equipements.html" class="active">🛠️ Équipements</a>
+            <a href="maintenance.html">🔧 Maintenance</a>
+            <a href="depenses.html">📊 Dépenses</a>
+            <a href="rapports.html">📈 Rapports</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Gestion immobilière
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Gestion des équipements</h2>
+            <span>Administration</span>
+        </header>
+
+        <section class="page-banner">
+            <h1>Gestion des équipements</h1>
+            <p>Enregistrez et suivez les équipements de vos différents bâtiments.</p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total équipements</h3>
+                <p id="nombreEquipements">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>En bon état</h3>
+                <p id="equipementsBonEtat">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>En panne</h3>
+                <p id="equipementsEnPanne">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Hors service</h3>
+                <p id="equipementsHorsService">0</p>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2 id="titreFormulaireEquipement">Ajouter un équipement</h2>
+            </div>
+
+            <form id="formEquipement">
+
+                <input type="hidden" id="equipementId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="nomEquipement">Nom de l'équipement</label>
+                        <input type="text" id="nomEquipement"
+                               placeholder="Ex : Climatiseur" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categorieEquipement">Catégorie</label>
+                        <select id="categorieEquipement" required>
+                            <option value="">Choisir une catégorie</option>
+                            <option value="Électricité">Électricité</option>
+                            <option value="Plomberie">Plomberie</option>
+                            <option value="Sécurité">Sécurité</option>
+                            <option value="Climatisation">Climatisation</option>
+                            <option value="Ascenseur">Ascenseur</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="batimentEquipement">Bâtiment</label>
+                        <select id="batimentEquipement" required>
+                            <option value="">Choisir un bâtiment</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantiteEquipement">Quantité</label>
+                        <input type="number" id="quantiteEquipement"
+                               min="1" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateAchatEquipement">Date d'acquisition</label>
+                        <input type="date" id="dateAchatEquipement">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="etatEquipement">État</label>
+                        <select id="etatEquipement" required>
+                            <option value="">Choisir l'état</option>
+                            <option value="Neuf">Neuf</option>
+                            <option value="Bon état">Bon état</option>
+                            <option value="En panne">En panne</option>
+                            <option value="Hors service">Hors service</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descriptionEquipement">Description</label>
+                        <input type="text" id="descriptionEquipement"
+                               placeholder="Informations complémentaires">
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button"
+                            id="boutonEquipement">
+                        Enregistrer l'équipement
+                    </button>
+
+                    <button type="button" class="secondary-button hidden"
+                            id="annulerEquipement">
+                        Annuler
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <h2>Liste des équipements</h2>
+
+                <input type="search"
+                       id="rechercheEquipement"
+                       placeholder="Rechercher un équipement...">
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Équipement</th>
+                            <th>Catégorie</th>
+                            <th>Bâtiment</th>
+                            <th>Quantité</th>
+                            <th>Date d'acquisition</th>
+                            <th>État</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tableauEquipements"></tbody>
+                </table>
+
+                <p id="messageEquipementsVide" class="empty-message">
+                    Aucun équipement enregistré pour le moment.
+                </p>
+
+            </div>
+
+            <p id="compteurEquipements" class="result-count"></p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

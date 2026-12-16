@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance | Building Manager</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="../script.js" defer></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <h2>BUILDING MANAGER</h2>
+        <p>Gestion immobilière</p>
+    </div>
+
+    <nav>
+        <a href="../index.html">Tableau de bord</a>
+        <a href="batiments.html">Bâtiments</a>
+        <a href="occupants.html">Occupants</a>
+        <a href="loyers.html">Loyers et paiements</a>
+        <a href="equipements.html">Équipements</a>
+        <a href="maintenance.html" class="active">Maintenance</a>
+        <a href="depenses.html">Dépenses</a>
+        <a href="rapports.html">Rapports</a>
+    </nav>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h2>Gestion de la maintenance</h2>
+            <p>Suivi des interventions et réparations</p>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <h1>Maintenance</h1>
+        <p>Planifiez et suivez les interventions dans vos bâtiments.</p>
+    </section>
+
+    <!-- STATISTIQUES -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total interventions</h3>
+            <p id="totalMaintenances">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>En attente</h3>
+            <p id="maintenancesAttente">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>En cours</h3>
+            <p id="maintenancesCours">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Terminées</h3>
+            <p id="maintenancesTerminees">0</p>
+        </div>
+
+    </section>
+
+    <!-- FORMULAIRE -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+            <div>
+                <h2 id="titreMaintenance">Enregistrer une intervention</h2>
+                <p>Renseignez les informations de l'intervention.</p>
+            </div>
+        </div>
+
+        <form id="formMaintenance">
+
+            <input type="hidden" id="maintenanceId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="titreIntervention">Titre de l'intervention *</label>
+                    <input type="text" id="titreIntervention"
+                           placeholder="Exemple : Réparation de fuite"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="batimentMaintenance">Bâtiment concerné *</label>
+                    <select id="batimentMaintenance" required>
+                        <option value="">Sélectionner un bâtiment</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="equipementMaintenance">Équipement concerné</label>
+                    <select id="equipementMaintenance">
+                        <option value="">Aucun équipement précis</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="typeMaintenance">Type d'intervention *</label>
+                    <select id="typeMaintenance" required>
+                        <option value="">Choisir un type</option>
+                        <option value="Plomberie">Plomberie</option>
+                        <option value="Électricité">Électricité</option>
+                        <option value="Climatisation">Climatisation</option>
+                        <option value="Peinture">Peinture</option>
+                        <option value="Maçonnerie">Maçonnerie</option>
+                        <option value="Nettoyage">Nettoyage</option>
+                        <option value="Sécurité">Sécurité</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dateIntervention">Date de signalement *</label>
+                    <input type="date" id="dateIntervention" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="datePrevue">Date prévue</label>
+                    <input type="date" id="datePrevue">
+                </div>
+
+                <div class="form-group">
+                    <label for="responsableMaintenance">Responsable / Technicien</label>
+                    <input type="text" id="responsableMaintenance"
+                           placeholder="Nom du responsable">
+                </div>
+
+                <div class="form-group">
+                    <label for="prioriteMaintenance">Priorité *</label>
+                    <select id="prioriteMaintenance" required>
+                        <option value="Normale">Normale</option>
+                        <option value="Urgente">Urgente</option>
+                        <option value="Critique">Critique</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="statutMaintenance">État de l'intervention *</label>
+                    <select id="statutMaintenance" required>
+                        <option value="En attente">En attente</option>
+                        <option value="En cours">En cours</option>
+                        <option value="Terminée">Terminée</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="coutMaintenance">Coût de l'intervention (GNF)</label>
+                    <input type="number" id="coutMaintenance"
+                           min="0" step="1" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="dateFinMaintenance">Date de fin</label>
+                    <input type="date" id="dateFinMaintenance">
+                </div>
+
+                <div class="form-group">
+                    <label for="descriptionMaintenance">Description *</label>
+                    <textarea id="descriptionMaintenance"
+                              rows="3"
+                              placeholder="Décrivez le problème et les travaux à réaliser..."
+                              required></textarea>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="primary-button"
+                        id="boutonMaintenance">
+                    Enregistrer l'intervention
+                </button>
+
+                <button type="button" class="secondary-button"
+                        id="annulerMaintenance" hidden>
+                    Annuler
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- LISTE DES INTERVENTIONS -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+            <div>
+                <h2>Liste des interventions</h2>
+                <p>Consultez et gérez les opérations de maintenance.</p>
+            </div>
+
+            <input type="search"
+                   id="rechercheMaintenance"
+                   placeholder="Rechercher une intervention...">
+        </div>
+
+        <p id="compteurMaintenances" class="result-count">
+            0 intervention
+        </p>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Intervention</th>
+                        <th>Bâtiment</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Priorité</th>
+                        <th>Responsable</th>
+                        <th>Statut</th>
+                        <th>Coût</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tableauMaintenances"></tbody>
+            </table>
+
+        </div>
+
+        <p id="messageMaintenancesVide" class="empty-message">
+            Aucune intervention enregistrée pour le moment.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- GESTION JAVASCRIPT DE LA MAINTENANCE -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const CLE = "maintenances";
+
+    const form = document.getElementById("formMaintenance");
+
+    let maintenances = lire();
+    let batiments = JSON.parse(localStorage.getItem("batiments") || "[]");
+    let equipements = JSON.parse(localStorage.getItem("equipements") || "[]");
+
+    function lire() {
+        try {
+            return JSON.parse(localStorage.getItem(CLE)) || [];
+        } catch (erreur) {
+            return [];
+        }
+    }
+
+    function enregistrer() {
+        localStorage.setItem(CLE, JSON.stringify(maintenances));
+    }
+
+    function securiser(texte) {
+        return String(texte ?? "").replace(/[&<>"']/g, function (caractere) {
+            const caracteres = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
+
+            return caracteres[caractere];
+        });
+    }
+
+    function montant(valeur) {
+        return Number(valeur || 0).toLocaleString("fr-FR") + " GNF";
+    }
+
+    function nomBatiment(id) {
+        const batiment = batiments.find(b => String(b.id) === String(id));
+        return batiment ? batiment.nom : "Bâtiment inconnu";
+    }
+
+    function nomEquipement(id) {
+        const equipement = equipements.find(e => String(e.id) === String(id));
+        return equipement ? equipement.nom : "";
+    }
+
+    // REMPLIR LES LISTES
+
+    function remplirBatiments() {
+
+        const select = document.getElementById("batimentMaintenance");
+
+        select.innerHTML = '<option value="">Sélectionner un bâtiment</option>';
+
+        batiments.forEach(function (batiment) {
+
+            const option = document.createElement("option");
+
+            option.value = batiment.id;
+            option.textContent = batiment.nom;
+
+            select.appendChild(option);
+        });
+    }
+
+    function remplirEquipements(batimentId = "") {
+
+        const select = document.getElementById("equipementMaintenance");
+
+        select.innerHTML = '<option value="">Aucun équipement précis</option>';
+
+        equipements
+            .filter(e => !batimentId || String(e.batimentId) === String(batimentId))
+            .forEach(function (equipement) {
+
+                const option = document.createElement("option");
+
+                option.value = equipement.id;
+                option.textContent = equipement.nom;
+
+                select.appendChild(option);
+            });
+    }
+
+    document.getElementById("batimentMaintenance")
+        .addEventListener("change", function () {
+            remplirEquipements(this.value);
+        });
+
+    // STATISTIQUES
+
+    function actualiserStatistiques() {
+
+        document.getElementById("totalMaintenances").textContent =
+            maintenances.length;
+
+        document.getElementById("maintenancesAttente").textContent =
+            maintenances.filter(m => m.statut === "En attente").length;
+
+        document.getElementById("maintenancesCours").textContent =
+            maintenances.filter(m => m.statut === "En cours").length;
+
+        document.getElementById("maintenancesTerminees").textContent =
+            maintenances.filter(m => m.statut === "Terminée").length;
+    }
+
+    // AFFICHER LES INTERVENTIONS
+
+    function afficher(recherche = "") {
+
+        const tableau = document.getElementById("tableauMaintenances");
+
+        tableau.innerHTML = "";
+
+        const terme = recherche.toLowerCase().trim();
+
+        const resultats = maintenances.filter(function (m) {
+
+            return (
+                m.titre.toLowerCase().includes(terme) ||
+                nomBatiment(m.batimentId).toLowerCase().includes(terme) ||
+                m.type.toLowerCase().includes(terme) ||
+                m.statut.toLowerCase().includes(terme) ||
+                m.priorite.toLowerCase().includes(terme) ||
+                (m.responsable || "").toLowerCase().includes(terme)
+            );
+        });
+
+        document.getElementById("compteurMaintenances").textContent =
+            resultats.length +
+            (resultats.length > 1 ? " interventions" : " intervention");
+
+        const message = document.getElementById("messageMaintenancesVide");
+
+        message.hidden = resultats.length !== 0;
+
+        message.textContent = terme
+            ? "Aucune intervention ne correspond à votre recherche."
+            : "Aucune intervention enregistrée pour le moment.";
+
+        resultats.forEach(function (m) {
+
+            let classeStatut = "status-maintenance";
+
+            if (m.statut === "Terminée") {
+                classeStatut = "status-active";
+            }
+
+            let classePriorite = "status-active";
+
+            if (m.priorite === "Urgente") {
+                classePriorite = "status-maintenance";
+            }
+
+            if (m.priorite === "Critique") {
+                classePriorite = "status-renovation";
+            }
+
+            const ligne = document.createElement("tr");
+
+            ligne.innerHTML = `
+                <td><strong>${securiser(m.titre)}</strong></td>
+                <td>${securiser(nomBatiment(m.batimentId))}</td>
+                <td>${securiser(m.type)}</td>
+                <td>${securiser(m.date)}</td>
+                <td>
+                    <span class="status ${classePriorite}">
+                        ${securiser(m.priorite)}
+                    </span>
+                </td>
+                <td>${securiser(m.responsable || "Non défini")}</td>
+                <td>
+                    <span class="status ${classeStatut}">
+                        ${securiser(m.statut)}
+                    </span>
+                </td>
+                <td>${montant(m.cout)}</td>
+                <td>
+                    <div class="table-actions">
+                        <button class="edit-button"
+                                data-action="modifier"
+                                data-id="${securiser(m.id)}">
+                            Modifier
+                        </button>
+
+                        <button class="delete-button"
+                                data-action="supprimer"
+                                data-id="${securiser(m.id)}">
+                            Supprimer
+                        </button>
+                    </div>
+                </td>
+            `;
+
+            tableau.appendChild(ligne);
+        });
+
+        actualiserStatistiques();
+    }
+
+    // RÉINITIALISER LE FORMULAIRE
+
+    function reinitialiser() {
+
+        form.reset();
+
+        document.getElementById("maintenanceId").value = "";
+
+        document.getElementById("titreMaintenance").textContent =
+            "Enregistrer une intervention";
+
+        document.getElementById("boutonMaintenance").textContent =
+            "Enregistrer l'intervention";
+
+        document.getElementById("annulerMaintenance").hidden = true;
+
+        document.getElementById("dateIntervention").value =
+            new Date().toISOString().slice(0, 10);
+
+        document.getElementById("coutMaintenance").value = 0;
+
+        remplirEquipements(
+            document.getElementById("batimentMaintenance").value
+        );
+    }
+
+    // AJOUTER OU MODIFIER
+
+    form.addEventListener("submit", function (evenement) {
+
+        evenement.preventDefault();
+
+        const id = document.getElementById("maintenanceId").value;
+
+        const batimentId = document.getElementById("batimentMaintenance").value;
+
+        const equipementId = document.getElementById("equipementMaintenance").value;
+
+        const cout = Number(document.getElementById("coutMaintenance").value);
+
+        if (batiments.length === 0) {
+            alert("Vous devez d'abord enregistrer un bâtiment.");
+            return;
+        }
+
+        if (!batiments.some(b => String(b.id) === String(batimentId))) {
+            alert("Veuillez sélectionner un bâtiment valide.");
+            return;
+        }
+
+        if (equipementId) {
+
+            const equipementChoisi = equipements.find(
+                e => String(e.id) === String(equipementId)
+            );
+
+            if (!equipementChoisi ||
+                String(equipementChoisi.batimentId) !== String(batimentId)) {
+
+                alert("L'équipement sélectionné ne correspond pas au bâtiment choisi.");
+                return;
+            }
+        }
+
+        if (cout < 0 || !Number.isFinite(cout)) {
+            alert("Veuillez saisir un coût valide.");
+            return;
+        }
+
+        const intervention = {
+
+            id: id || String(Date.now()),
+
+            titre: document.getElementById("titreIntervention").value.trim(),
+
+            batimentId: batimentId,
+
+            equipementId: equipementId,
+
+            type: document.getElementById("typeMaintenance").value,
+
+            date: document.getElementById("dateIntervention").value,
+
+            datePrevue: document.getElementById("datePrevue").value,
+
+            responsable: document.getElementById("responsableMaintenance").value.trim(),
+
+            priorite: document.getElementById("prioriteMaintenance").value,
+
+            statut: document.getElementById("statutMaintenance").value,
+
+            cout: cout,
+
+            dateFin: document.getElementById("dateFinMaintenance").value,
+
+            description: document.getElementById("descriptionMaintenance").value.trim()
+        };
+
+        if (id) {
+
+            const index = maintenances.findIndex(m => m.id === id);
+
+            if (index !== -1) {
+                maintenances[index] = intervention;
+            }
+
+            alert("L'intervention a été modifiée avec succès.");
+
+        } else {
+
+            maintenances.push(intervention);
+
+            alert("L'intervention a été enregistrée avec succès.");
+        }
+
+        enregistrer();
+
+        reinitialiser();
+
+        afficher();
+    });
+
+    // MODIFIER OU SUPPRIMER
+
+    document.getElementById("tableauMaintenances")
+        .addEventListener("click", function (evenement) {
+
+            const bouton = evenement.target.closest("button[data-action]");
+
+            if (!bouton) return;
+
+            const id = bouton.dataset.id;
+
+            const intervention = maintenances.find(m => m.id === id);
+
+            if (!intervention) return;
+
+            if (bouton.dataset.action === "modifier") {
+
+                document.getElementById("maintenanceId").value = intervention.id;
+
+                document.getElementById("titreIntervention").value =
+                    intervention.titre;
+
+                document.getElementById("batimentMaintenance").value =
+                    intervention.batimentId;
+
+                remplirEquipements(intervention.batimentId);
+
+                document.getElementById("equipementMaintenance").value =
+                    intervention.equipementId || "";
+
+                document.getElementById("typeMaintenance").value =
+                    intervention.type;
+
+                document.getElementById("dateIntervention").value =
+                    intervention.date;
+
+                document.getElementById("datePrevue").value =
+                    intervention.datePrevue || "";
+
+                document.getElementById("responsableMaintenance").value =
+                    intervention.responsable || "";
+
+                document.getElementById("prioriteMaintenance").value =
+                    intervention.priorite;
+
+                document.getElementById("statutMaintenance").value =
+                    intervention.statut;
+
+                document.getElementById("coutMaintenance").value =
+                    intervention.cout;
+
+                document.getElementById("dateFinMaintenance").value =
+                    intervention.dateFin || "";
+
+                document.getElementById("descriptionMaintenance").value =
+                    intervention.description;
+
+                document.getElementById("titreMaintenance").textContent =
+                    "Modifier une intervention";
+
+                document.getElementById("boutonMaintenance").textContent =
+                    "Enregistrer les modifications";
+
+                document.getElementById("annulerMaintenance").hidden = false;
+
+                form.scrollIntoView({ behavior: "smooth" });
+            }
+
+            if (bouton.dataset.action === "supprimer") {
+
+                if (confirm("Voulez-vous vraiment supprimer cette intervention ?")) {
+
+                    maintenances = maintenances.filter(m => m.id !== id);
+
+                    enregistrer();
+
+                    afficher();
+
+                    alert("L'intervention a été supprimée.");
+                }
+            }
+        });
+
+    // ANNULER
+
+    document.getElementById("annulerMaintenance")
+        .addEventListener("click", reinitialiser);
+
+    // RECHERCHE
+
+    document.getElementById("rechercheMaintenance")
+        .addEventListener("input", function () {
+
+            afficher(this.value);
+        });
+
+    // INITIALISATION
+
+    remplirBatiments();
+
+    remplirEquipements();
+
+    document.getElementById("dateIntervention").value =
+        new Date().toISOString().slice(0, 10);
+
+    afficher();
+
+});
+</script>
+
+</body>
+</html>

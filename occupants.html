@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Manager | Occupants</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">B</div>
+            <div>
+                <h2>BUILDING</h2>
+                <span>MANAGER</span>
+            </div>
+        </div>
+
+        <div class="menu-title">MENU PRINCIPAL</div>
+
+        <nav class="navigation">
+            <a href="../index.html" class="nav-link"><span>▦</span> Tableau de bord</a>
+            <a href="batiments.html" class="nav-link"><span>🏢</span> Bâtiments</a>
+            <a href="occupants.html" class="nav-link active"><span>👥</span> Occupants</a>
+            <a href="loyers.html" class="nav-link"><span>💰</span> Loyers et paiements</a>
+            <a href="equipements.html" class="nav-link"><span>🛠️</span> Équipements</a>
+            <a href="maintenance.html" class="nav-link"><span>🔧</span> Maintenance</a>
+            <a href="depenses.html" class="nav-link"><span>📊</span> Dépenses</a>
+            <a href="rapports.html" class="nav-link"><span>📑</span> Rapports</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-avatar">BM</div>
+            <div>
+                <strong>Administrateur</strong>
+                <small>Gestionnaire</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Gestion des occupants</h1>
+                <p>Gérez les locataires et leurs informations.</p>
+            </div>
+        </header>
+
+        <section class="page-banner">
+            <div>
+                <h2>Gestion des occupants</h2>
+                <p>Centralisez les informations de tous les occupants de vos bâtiments.</p>
+            </div>
+            <span>👥</span>
+        </section>
+
+        <section class="stats-grid building-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">👥</div>
+                <div>
+                    <p>Total occupants</p>
+                    <h2 id="nombreOccupants">0</h2>
+                    <small>Personnes enregistrées</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">🏠</div>
+                <div>
+                    <p>Occupants actifs</p>
+                    <h2 id="occupantsActifs">0</h2>
+                    <small>Locataires actifs</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">🏢</div>
+                <div>
+                    <p>Bâtiments concernés</p>
+                    <h2 id="batimentsOccupes">0</h2>
+                    <small>Bâtiments avec occupants</small>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <h3 id="titreFormulaireOccupant">Ajouter un occupant</h3>
+            </div>
+
+            <form id="formOccupant">
+
+                <input type="hidden" id="occupantId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="nomOccupant">Nom complet *</label>
+                        <input type="text" id="nomOccupant"
+                               placeholder="Ex : Mamadou Diallo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telephoneOccupant">Téléphone *</label>
+                        <input type="tel" id="telephoneOccupant"
+                               placeholder="Ex : 620 00 00 00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailOccupant">Adresse e-mail</label>
+                        <input type="email" id="emailOccupant"
+                               placeholder="Ex : nom@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="batimentOccupant">Bâtiment *</label>
+                        <select id="batimentOccupant" required>
+                            <option value="">Sélectionner un bâtiment</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numeroLogement">Numéro du logement *</label>
+                        <input type="text" id="numeroLogement"
+                               placeholder="Ex : Appartement A01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateEntree">Date d'entrée *</label>
+                        <input type="date" id="dateEntree" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="statutOccupant">Statut *</label>
+                        <select id="statutOccupant" required>
+                            <option value="">Choisir un statut</option>
+                            <option value="Actif">Actif</option>
+                            <option value="Ancien occupant">Ancien occupant</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button" id="boutonOccupant">
+                        Enregistrer l'occupant
+                    </button>
+
+                    <button type="button" class="secondary-button"
+                            id="annulerOccupant" hidden>
+                        Annuler
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Liste des occupants</h3>
+                    <p>Consultez les occupants enregistrés.</p>
+                </div>
+
+                <span class="result-count" id="compteurOccupants">0 occupant</span>
+            </div>
+
+            <div class="search-box">
+                <input type="search" id="rechercheOccupant"
+                       placeholder="Rechercher par nom, téléphone ou bâtiment...">
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom complet</th>
+                            <th>Téléphone</th>
+                            <th>Bâtiment</th>
+                            <th>Logement</th>
+                            <th>Date d'entrée</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tableauOccupants"></tbody>
+                </table>
+
+                <p id="messageOccupantsVide" class="empty-message">
+                    Aucun occupant enregistré pour le moment.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 Building Manager — Gestion immobilière.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../script.js"></script>
+
+</body>
+</html>

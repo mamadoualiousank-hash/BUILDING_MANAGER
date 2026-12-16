@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rapports | Building Manager</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <script src="../script.js" defer></script>
+
+    <style>
+        .report-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .report-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+        }
+
+        .report-card h2 {
+            margin-bottom: 18px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .report-stat {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            border-left: 4px solid #2563eb;
+        }
+
+        .report-stat h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .report-stat p {
+            font-size: 23px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .report-stat small {
+            color: #64748b;
+        }
+
+        .report-filters {
+            display: flex;
+            align-items: end;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .report-filters .form-group {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .report-table th,
+        .report-table td {
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .report-table th {
+            background: #f1f5f9;
+        }
+
+        .bar-item {
+            margin-bottom: 17px;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .bar-background {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 20px;
+        }
+
+        .balance-box {
+            background: #eff6ff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .balance-box h2 {
+            margin-bottom: 10px;
+        }
+
+        .balance-value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        .report-note {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        @media print {
+            .sidebar,
+            .topbar,
+            .report-actions,
+            .report-filters,
+            .no-print {
+                display: none !important;
+            }
+
+            .main-content {
+                margin: 0 !important;
+                padding: 10px !important;
+                width: 100% !important;
+            }
+
+            body {
+                background: white !important;
+            }
+
+            .report-card,
+            .report-stat,
+            .balance-box {
+                box-shadow: none !important;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+
+            .report-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>BUILDING MANAGER</h2>
+        <p>Gestion immobilière</p>
+    </div>
+
+    <nav>
+        <a href="../index.html">Tableau de bord</a>
+        <a href="batiments.html">Bâtiments</a>
+        <a href="occupants.html">Occupants</a>
+        <a href="loyers.html">Loyers et paiements</a>
+        <a href="equipements.html">Équipements</a>
+        <a href="maintenance.html">Maintenance</a>
+        <a href="depenses.html">Dépenses</a>
+        <a href="rapports.html" class="active">Rapports</a>
+    </nav>
+
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h2>Rapports et statistiques</h2>
+            <p>Vue générale de la gestion immobilière</p>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <h1>Rapports de gestion</h1>
+        <p>Analysez les performances et la situation de vos bâtiments.</p>
+    </section>
+
+    <!-- ACTIONS -->
+
+    <div class="report-actions no-print">
+
+        <button class="primary-button" onclick="imprimerRapport()">
+            Imprimer le rapport
+        </button>
+
+        <button class="secondary-button" onclick="exporterCSV()">
+            Exporter en CSV
+        </button>
+
+        <button class="secondary-button" onclick="actualiserRapport()">
+            Actualiser
+        </button>
+
+    </div>
+
+    <!-- FILTRES -->
+
+    <section class="report-card no-print">
+
+        <h2>Filtrer les rapports</h2>
+
+        <div class="report-filters">
+
+            <div class="form-group">
+                <label for="dateDebut">Date de début</label>
+                <input type="date" id="dateDebut">
+            </div>
+
+            <div class="form-group">
+                <label for="dateFin">Date de fin</label>
+                <input type="date" id="dateFin">
+            </div>
+
+            <button class="primary-button" onclick="appliquerFiltres()">
+                Appliquer
+            </button>
+
+            <button class="secondary-button" onclick="reinitialiserFiltres()">
+                Réinitialiser
+            </button>
+
+        </div>
+
+    </section>
+
+    <p id="periodeRapport" class="report-note"></p>
+
+    <!-- INDICATEURS GENERAUX -->
+
+    <h2>Vue générale</h2>
+
+    <section class="report-grid">
+
+        <div class="report-stat">
+            <h3>Total des bâtiments</h3>
+            <p id="rapportBatiments">0</p>
+        </div>
+
+        <div class="report-stat">
+            <h3>Total des occupants</h3>
+            <p id="rapportOccupants">0</p>
+        </div>
+
+        <div class="report-stat">
+            <h3>Total des équipements</h3>
+            <p id="rapportEquipements">0</p>
+        </div>
+
+        <div class="report-stat">
+            <h3>Interventions de maintenance</h3>
+            <p id="rapportMaintenances">0</p>
+        </div>
+
+    </section>
+
+    <!-- FINANCES -->
+
+    <h2>Situation financière</h2>
+
+    <section class="report-grid">
+
+        <div class="report-stat">
+            <h3>Loyers encaissés</h3>
+            <p id="rapportLoyersEncaisses">0 GNF</p>
+        </div>
+
+        <div class="report-stat">
+            <h3>Loyers restant dus</h3>
+            <p id="rapportLoyersDus">0 GNF</p>
+        </div>
+
+        <div class="report-stat">
+            <h3>Dépenses payées</h3>
+            <p id="rapportDepensesPayees">0 GNF</p>
+        </div>
+
+        <div class="report-stat">
+            <h3>Dépenses en attente</h3>
+            <p id="rapportDepensesAttente">0 GNF</p>
+        </div>
+
+    </section>
+
+    <!-- SOLDE -->
+
+    <section class="balance-box">
+
+        <h2>Solde de trésorerie estimatif</h2>
+
+        <p class="balance-value" id="rapportSolde">
+            0 GNF
+        </p>
+
+        <p class="report-note">
+            Calcul : loyers encaissés moins dépenses payées.
+            Ce montant est un indicateur simplifié et non un résultat comptable.
+        </p>
+
+    </section>
+
+    <!-- MAINTENANCE -->
+
+    <section class="report-card">
+
+        <h2>État des interventions</h2>
+
+        <div id="rapportEtatMaintenance"></div>
+
+    </section>
+
+    <!-- DEPENSES PAR CATEGORIE -->
+
+    <section class="report-card">
+
+        <h2>Répartition des dépenses par catégorie</h2>
+
+        <div id="rapportCategories"></div>
+
+    </section>
+
+    <!-- TABLEAU DES DEPENSES -->
+
+    <section class="report-card">
+
+        <h2>Historique des dépenses</h2>
+
+        <div class="table-container">
+
+            <table class="report-table">
+
+                <thead>
+                    <tr>
+                        <th>Libellé</th>
+                        <th>Bâtiment</th>
+                        <th>Catégorie</th>
+                        <th>Date</th>
+                        <th>Montant</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tableauRapportDepenses"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="messageRapportDepenses" class="empty-message">
+            Aucune dépense disponible.
+        </p>
+
+    </section>
+
+    <p class="report-note">
+        Rapport généré le <span id="dateGeneration"></span>.
+    </p>
+
+</main>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // RÉCUPÉRATION DES DONNÉES
+
+    function lire(cle) {
+
+        try {
+
+            const donnees = JSON.parse(
+                localStorage.getItem(cle) || "[]"
+            );
+
+            return Array.isArray(donnees) ? donnees : [];
+
+        } catch (erreur) {
+
+            return [];
+
+        }
+
+    }
+
+    let batiments = lire("batiments");
+    let occupants = lire("occupants");
+    let loyers = lire("loyers");
+    let equipements = lire("equipements");
+    let maintenances = lire("maintenances");
+    let depenses = lire("depenses");
+
+    let dateDebut = "";
+    let dateFin = "";
+
+    // OUTILS
+
+    function montant(valeur) {
+
+        return Number(valeur || 0).toLocaleString("fr-FR") + " GNF";
+
+    }
+
+    function securiser(texte) {
+
+        return String(texte ?? "").replace(/[&<>"']/g, function (caractere) {
+
+            const caracteres = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
+
+            return caracteres[caractere];
+
+        });
+
+    }
+
+    function nomBatiment(id) {
+
+        const batiment = batiments.find(
+            b => String(b.id) === String(id)
+        );
+
+        return batiment ? batiment.nom : "Bâtiment inconnu";
+
+    }
+
+    function dateDansPeriode(date) {
+
+        if (!dateDebut && !dateFin) return true;
+
+        if (!date) return true;
+
+        const valeur = String(date).slice(0, 10);
+
+        if (dateDebut && valeur < dateDebut) return false;
+
+        if (dateFin && valeur > dateFin) return false;
+
+        return true;
+
+    }
+
+    function filtrerParDate(liste, champs) {
+
+        if (!dateDebut && !dateFin) return liste;
+
+        return liste.filter(function (element) {
+
+            const date = champs
+                .map(champ => element[champ])
+                .find(valeur => valeur);
+
+            return dateDansPeriode(date);
+
+        });
+
+    }
+
+    // CALCUL DES DONNÉES
+
+    function calculerRapport() {
+
+        batiments = lire("batiments");
+        occupants = lire("occupants");
+        loyers = lire("loyers");
+        equipements = lire("equipements");
+        maintenances = lire("maintenances");
+        depenses = lire("depenses");
+
+        const depensesFiltrees = filtrerParDate(
+            depenses,
+            ["date"]
+        );
+
+        const maintenancesFiltrees = filtrerParDate(
+            maintenances,
+            ["date", "dateIntervention"]
+        );
+
+        const loyersFiltres = filtrerParDate(
+            loyers,
+            ["datePaiement", "date", "dateEcheance"]
+        );
+
+        // BÂTIMENTS
+
+        document.getElementById("rapportBatiments").textContent =
+            batiments.length;
+
+        // OCCUPANTS
+
+        document.getElementById("rapportOccupants").textContent =
+            occupants.length;
+
+        // ÉQUIPEMENTS
+
+        const totalEquipements = equipements.reduce(
+            (somme, e) => somme + Number(e.quantite || 1),
+            0
+        );
+
+        document.getElementById("rapportEquipements").textContent =
+            totalEquipements;
+
+        // MAINTENANCE
+
+        document.getElementById("rapportMaintenances").textContent =
+            maintenancesFiltrees.length;
+
+        // LOYERS
+
+        const loyersEncaisses = loyersFiltres.reduce(
+            (somme, l) => somme + Number(l.montantPaye || 0),
+            0
+        );
+
+        const loyersDus = loyersFiltres.reduce(
+            (somme, l) => somme + Math.max(
+                0,
+                Number(l.montantDu || 0) -
+                Number(l.montantPaye || 0)
+            ),
+            0
+        );
+
+        document.getElementById("rapportLoyersEncaisses").textContent =
+            montant(loyersEncaisses);
+
+        document.getElementById("rapportLoyersDus").textContent =
+            montant(loyersDus);
+
+        // DÉPENSES
+
+        const depensesPayees = depensesFiltrees
+            .filter(d => d.statut === "Payée")
+            .reduce(
+                (somme, d) => somme + Number(d.montant || 0),
+                0
+            );
+
+        const depensesAttente = depensesFiltrees
+            .filter(d => d.statut === "En attente")
+            .reduce(
+                (somme, d) => somme + Number(d.montant || 0),
+                0
+            );
+
+        document.getElementById("rapportDepensesPayees").textContent =
+            montant(depensesPayees);
+
+        document.getElementById("rapportDepensesAttente").textContent =
+            montant(depensesAttente);
+
+        // SOLDE
+
+        const solde = loyersEncaisses - depensesPayees;
+
+        document.getElementById("rapportSolde").textContent =
+            montant(solde);
+
+        // MAINTENANCE PAR STATUT
+
+        afficherMaintenance(maintenancesFiltrees);
+
+        // DÉPENSES PAR CATÉGORIE
+
+        afficherCategories(depensesFiltrees);
+
+        // TABLEAU DES DÉPENSES
+
+        afficherDepenses(depensesFiltrees);
+
+        // PÉRIODE
+
+        if (dateDebut || dateFin) {
+
+            document.getElementById("periodeRapport").textContent =
+                "Période sélectionnée : " +
+                (dateDebut || "Début") +
+                " au " +
+                (dateFin || "Aujourd'hui");
+
+        } else {
+
+            document.getElementById("periodeRapport").textContent =
+                "Période : Toutes les données enregistrées";
+
+        }
+
+    }
+
+    // AFFICHER LA MAINTENANCE
+
+    function afficherMaintenance(liste) {
+
+        const conteneur =
+            document.getElementById("rapportEtatMaintenance");
+
+        const statuts = [
+            "En attente",
+            "En cours",
+            "Terminée"
+        ];
+
+        conteneur.innerHTML = "";
+
+        statuts.forEach(function (statut) {
+
+            const nombre = liste.filter(
+                m => m.statut === statut
+            ).length;
+
+            const pourcentage = liste.length
+                ? (nombre / liste.length) * 100
+                : 0;
+
+            const ligne = document.createElement("div");
+
+            ligne.className = "bar-item";
+
+            ligne.innerHTML = `
+
+                <div class="bar-label">
+                    <strong>${securiser(statut)}</strong>
+                    <span>${nombre}</span>
+                </div>
+
+                <div class="bar-background">
+                    <div
+                        class="bar-fill"
+                        style="width:${pourcentage}%"
+                    ></div>
+                </div>
+
+            `;
+
+            conteneur.appendChild(ligne);
+
+        });
+
+    }
+
+    // AFFICHER LES CATÉGORIES
+
+    function afficherCategories(liste) {
+
+        const conteneur =
+            document.getElementById("rapportCategories");
+
+        conteneur.innerHTML = "";
+
+        const categories = {};
+
+        liste.forEach(function (depense) {
+
+            const categorie = depense.categorie || "Autre";
+
+            categories[categorie] =
+                (categories[categorie] || 0) +
+                Number(depense.montant || 0);
+
+        });
+
+        const noms = Object.keys(categories);
+
+        if (noms.length === 0) {
+
+            conteneur.innerHTML =
+                "<p>Aucune dépense enregistrée.</p>";
+
+            return;
+
+        }
+
+        const total = Object.values(categories).reduce(
+            (somme, valeur) => somme + valeur,
+            0
+        );
+
+        noms.forEach(function (categorie) {
+
+            const valeur = categories[categorie];
+
+            const pourcentage = total
+                ? (valeur / total) * 100
+                : 0;
+
+            const ligne = document.createElement("div");
+
+            ligne.className = "bar-item";
+
+            ligne.innerHTML = `
+
+                <div class="bar-label">
+                    <strong>${securiser(categorie)}</strong>
+                    <span>${montant(valeur)}</span>
+                </div>
+
+                <div class="bar-background">
+                    <div
+                        class="bar-fill"
+                        style="width:${pourcentage}%"
+                    ></div>
+                </div>
+
+            `;
+
+            conteneur.appendChild(ligne);
+
+        });
+
+    }
+
+    // HISTORIQUE DES DÉPENSES
+
+    function afficherDepenses(liste) {
+
+        const tableau =
+            document.getElementById("tableauRapportDepenses");
+
+        const message =
+            document.getElementById("messageRapportDepenses");
+
+        tableau.innerHTML = "";
+
+        message.hidden = liste.length !== 0;
+
+        liste.forEach(function (d) {
+
+            const ligne = document.createElement("tr");
+
+            ligne.innerHTML = `
+
+                <td>${securiser(d.libelle)}</td>
+
+                <td>${securiser(nomBatiment(d.batimentId))}</td>
+
+                <td>${securiser(d.categorie)}</td>
+
+                <td>${securiser(d.date)}</td>
+
+                <td>${montant(d.montant)}</td>
+
+                <td>${securiser(d.statut)}</td>
+
+            `;
+
+            tableau.appendChild(ligne);
+
+        });
+
+    }
+
+    // FILTRES
+
+    window.appliquerFiltres = function () {
+
+        dateDebut = document.getElementById("dateDebut").value;
+
+        dateFin = document.getElementById("dateFin").value;
+
+        if (dateDebut && dateFin && dateDebut > dateFin) {
+
+            alert("La date de début doit être antérieure à la date de fin.");
+
+            return;
+
+        }
+
+        calculerRapport();
+
+    };
+
+    window.reinitialiserFiltres = function () {
+
+        document.getElementById("dateDebut").value = "";
+
+        document.getElementById("dateFin").value = "";
+
+        dateDebut = "";
+
+        dateFin = "";
+
+        calculerRapport();
+
+    };
+
+    // ACTUALISER
+
+    window.actualiserRapport = function () {
+
+        calculerRapport();
+
+        alert("Les rapports ont été actualisés.");
+
+    };
+
+    // IMPRESSION
+
+    window.imprimerRapport = function () {
+
+        window.print();
+
+    };
+
+    // EXPORT CSV
+
+    window.exporterCSV = function () {
+
+        const liste = filtrerParDate(
+            lire("depenses"),
+            ["date"]
+        );
+
+        if (liste.length === 0) {
+
+            alert("Aucune dépense à exporter.");
+
+            return;
+
+        }
+
+        const lignes = [
+            [
+                "Libellé",
+                "Bâtiment",
+                "Catégorie",
+                "Date",
+                "Montant",
+                "Fournisseur",
+                "Statut"
+            ]
+        ];
+
+        liste.forEach(function (d) {
+
+            lignes.push([
+
+                d.libelle || "",
+
+                nomBatiment(d.batimentId),
+
+                d.categorie || "",
+
+                d.date || "",
+
+                d.montant || 0,
+
+                d.fournisseur || "",
+
+                d.statut || ""
+
+            ]);
+
+        });
+
+        const contenu = "\uFEFF" + lignes.map(
+            ligne => ligne.map(
+                valeur => '"' + String(valeur).replace(/"/g, '""') + '"'
+            ).join(";")
+        ).join("\n");
+
+        const fichier = new Blob(
+            [contenu],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+        const lien = document.createElement("a");
+
+        const url = URL.createObjectURL(fichier);
+
+        lien.href = url;
+
+        lien.download = "rapport_depenses.csv";
+
+        lien.click();
+
+        URL.revokeObjectURL(url);
+
+    };
+
+    // DATE DE GÉNÉRATION
+
+    document.getElementById("dateGeneration").textContent =
+        new Date().toLocaleDateString("fr-FR");
+
+    // DÉMARRAGE
+
+    calculerRapport();
+
+});
+
+</script>
+
+</body>
+</html>

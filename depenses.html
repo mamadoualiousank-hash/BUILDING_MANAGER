@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dépenses | Building Manager</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <script src="../script.js" defer></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>BUILDING MANAGER</h2>
+        <p>Gestion immobilière</p>
+    </div>
+
+    <nav>
+        <a href="../index.html">Tableau de bord</a>
+        <a href="batiments.html">Bâtiments</a>
+        <a href="occupants.html">Occupants</a>
+        <a href="loyers.html">Loyers et paiements</a>
+        <a href="equipements.html">Équipements</a>
+        <a href="maintenance.html">Maintenance</a>
+        <a href="depenses.html" class="active">Dépenses</a>
+        <a href="rapports.html">Rapports</a>
+    </nav>
+
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h2>Gestion des dépenses</h2>
+            <p>Suivi financier de vos bâtiments</p>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <h1>Gestion des dépenses</h1>
+        <p>Enregistrez, suivez et contrôlez toutes les dépenses immobilières.</p>
+    </section>
+
+    <!-- STATISTIQUES -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total des dépenses</h3>
+            <p id="totalDepenses">0 GNF</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Dépenses payées</h3>
+            <p id="depensesPayees">0 GNF</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>En attente</h3>
+            <p id="depensesAttente">0 GNF</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Nombre de dépenses</h3>
+            <p id="nombreDepenses">0</p>
+        </div>
+
+    </section>
+
+    <!-- FORMULAIRE -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+            <div>
+                <h2 id="titreDepense">Enregistrer une dépense</h2>
+                <p>Renseignez les informations de la dépense.</p>
+            </div>
+        </div>
+
+        <form id="formDepense">
+
+            <input type="hidden" id="depenseId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="libelleDepense">Libellé de la dépense *</label>
+                    <input
+                        type="text"
+                        id="libelleDepense"
+                        placeholder="Exemple : Achat de matériel"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="batimentDepense">Bâtiment concerné *</label>
+                    <select id="batimentDepense" required>
+                        <option value="">Sélectionner un bâtiment</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="categorieDepense">Catégorie *</label>
+                    <select id="categorieDepense" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option value="Électricité">Électricité</option>
+                        <option value="Eau">Eau</option>
+                        <option value="Entretien">Entretien</option>
+                        <option value="Réparation">Réparation</option>
+                        <option value="Sécurité">Sécurité</option>
+                        <option value="Nettoyage">Nettoyage</option>
+                        <option value="Personnel">Personnel</option>
+                        <option value="Achat de matériel">Achat de matériel</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="montantDepense">Montant (GNF) *</label>
+                    <input
+                        type="number"
+                        id="montantDepense"
+                        min="1"
+                        step="1"
+                        placeholder="Exemple : 750000"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="dateDepense">Date de la dépense *</label>
+                    <input type="date" id="dateDepense" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fournisseurDepense">Fournisseur / Bénéficiaire</label>
+                    <input
+                        type="text"
+                        id="fournisseurDepense"
+                        placeholder="Nom du fournisseur"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="modePaiementDepense">Mode de paiement</label>
+                    <select id="modePaiementDepense">
+                        <option value="">Choisir un mode</option>
+                        <option value="Espèces">Espèces</option>
+                        <option value="Orange Money">Orange Money</option>
+                        <option value="Virement bancaire">Virement bancaire</option>
+                        <option value="Chèque">Chèque</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="statutDepense">Statut *</label>
+                    <select id="statutDepense" required>
+                        <option value="Payée">Payée</option>
+                        <option value="En attente">En attente</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="descriptionDepense">Description</label>
+                    <textarea
+                        id="descriptionDepense"
+                        rows="3"
+                        placeholder="Informations complémentaires..."
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="boutonDepense"
+                >
+                    Enregistrer la dépense
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="annulerDepense"
+                    hidden
+                >
+                    Annuler
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- LISTE DES DÉPENSES -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+            <div>
+                <h2>Historique des dépenses</h2>
+                <p>Consultez et gérez toutes les dépenses enregistrées.</p>
+            </div>
+
+            <input
+                type="search"
+                id="rechercheDepense"
+                placeholder="Rechercher une dépense..."
+            >
+        </div>
+
+        <p id="compteurDepenses" class="result-count">
+            0 dépense
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Libellé</th>
+                        <th>Bâtiment</th>
+                        <th>Catégorie</th>
+                        <th>Date</th>
+                        <th>Montant</th>
+                        <th>Fournisseur</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tableauDepenses"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="messageDepensesVide" class="empty-message">
+            Aucune dépense enregistrée pour le moment.
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- JAVASCRIPT DES DÉPENSES -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const CLE = "depenses";
+
+    const form = document.getElementById("formDepense");
+
+    let depenses = lire();
+
+    let batiments = JSON.parse(
+        localStorage.getItem("batiments") || "[]"
+    );
+
+    // LECTURE DES DONNÉES
+
+    function lire() {
+
+        try {
+            const donnees = JSON.parse(
+                localStorage.getItem(CLE) || "[]"
+            );
+
+            return Array.isArray(donnees) ? donnees : [];
+
+        } catch (erreur) {
+            return [];
+        }
+    }
+
+    // ENREGISTREMENT
+
+    function enregistrer() {
+
+        localStorage.setItem(
+            CLE,
+            JSON.stringify(depenses)
+        );
+
+    }
+
+    // SÉCURISER LE TEXTE
+
+    function securiser(texte) {
+
+        return String(texte ?? "").replace(/[&<>"']/g, function (caractere) {
+
+            const caracteres = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
+
+            return caracteres[caractere];
+
+        });
+
+    }
+
+    // FORMAT MONÉTAIRE
+
+    function montant(valeur) {
+
+        return Number(valeur || 0).toLocaleString("fr-FR") + " GNF";
+
+    }
+
+    // NOM DU BÂTIMENT
+
+    function nomBatiment(id) {
+
+        const batiment = batiments.find(
+            b => String(b.id) === String(id)
+        );
+
+        return batiment ? batiment.nom : "Bâtiment inconnu";
+
+    }
+
+    // REMPLIR LA LISTE DES BÂTIMENTS
+
+    function remplirBatiments() {
+
+        const select = document.getElementById("batimentDepense");
+
+        select.innerHTML =
+            '<option value="">Sélectionner un bâtiment</option>';
+
+        batiments.forEach(function (batiment) {
+
+            const option = document.createElement("option");
+
+            option.value = batiment.id;
+
+            option.textContent = batiment.nom;
+
+            select.appendChild(option);
+
+        });
+
+    }
+
+    // STATISTIQUES
+
+    function actualiserStatistiques() {
+
+        const total = depenses.reduce(
+            (somme, d) => somme + Number(d.montant || 0),
+            0
+        );
+
+        const payees = depenses
+            .filter(d => d.statut === "Payée")
+            .reduce(
+                (somme, d) => somme + Number(d.montant || 0),
+                0
+            );
+
+        const attente = depenses
+            .filter(d => d.statut === "En attente")
+            .reduce(
+                (somme, d) => somme + Number(d.montant || 0),
+                0
+            );
+
+        document.getElementById("totalDepenses").textContent =
+            montant(total);
+
+        document.getElementById("depensesPayees").textContent =
+            montant(payees);
+
+        document.getElementById("depensesAttente").textContent =
+            montant(attente);
+
+        document.getElementById("nombreDepenses").textContent =
+            depenses.length;
+
+    }
+
+    // AFFICHER LES DÉPENSES
+
+    function afficher(recherche = "") {
+
+        const tableau = document.getElementById("tableauDepenses");
+
+        tableau.innerHTML = "";
+
+        const terme = recherche.toLowerCase().trim();
+
+        const resultats = depenses.filter(function (d) {
+
+            return (
+
+                String(d.libelle || "").toLowerCase().includes(terme) ||
+
+                nomBatiment(d.batimentId).toLowerCase().includes(terme) ||
+
+                String(d.categorie || "").toLowerCase().includes(terme) ||
+
+                String(d.fournisseur || "").toLowerCase().includes(terme) ||
+
+                String(d.statut || "").toLowerCase().includes(terme)
+
+            );
+
+        });
+
+        document.getElementById("compteurDepenses").textContent =
+            resultats.length +
+            (resultats.length > 1 ? " dépenses" : " dépense");
+
+        const message = document.getElementById("messageDepensesVide");
+
+        message.hidden = resultats.length !== 0;
+
+        message.textContent = terme
+            ? "Aucune dépense ne correspond à votre recherche."
+            : "Aucune dépense enregistrée pour le moment.";
+
+        resultats.forEach(function (d) {
+
+            const classeStatut =
+                d.statut === "Payée"
+                    ? "status-active"
+                    : "status-maintenance";
+
+            const ligne = document.createElement("tr");
+
+            ligne.innerHTML = `
+
+                <td>
+                    <strong>${securiser(d.libelle)}</strong>
+                </td>
+
+                <td>${securiser(nomBatiment(d.batimentId))}</td>
+
+                <td>${securiser(d.categorie)}</td>
+
+                <td>${securiser(d.date)}</td>
+
+                <td>${montant(d.montant)}</td>
+
+                <td>${securiser(d.fournisseur || "Non renseigné")}</td>
+
+                <td>
+                    <span class="status ${classeStatut}">
+                        ${securiser(d.statut)}
+                    </span>
+                </td>
+
+                <td>
+                    <div class="table-actions">
+
+                        <button
+                            class="edit-button"
+                            data-action="modifier"
+                            data-id="${securiser(d.id)}"
+                        >
+                            Modifier
+                        </button>
+
+                        <button
+                            class="delete-button"
+                            data-action="supprimer"
+                            data-id="${securiser(d.id)}"
+                        >
+                            Supprimer
+                        </button>
+
+                    </div>
+                </td>
+
+            `;
+
+            tableau.appendChild(ligne);
+
+        });
+
+        actualiserStatistiques();
+
+    }
+
+    // RÉINITIALISER LE FORMULAIRE
+
+    function reinitialiser() {
+
+        form.reset();
+
+        document.getElementById("depenseId").value = "";
+
+        document.getElementById("titreDepense").textContent =
+            "Enregistrer une dépense";
+
+        document.getElementById("boutonDepense").textContent =
+            "Enregistrer la dépense";
+
+        document.getElementById("annulerDepense").hidden = true;
+
+        document.getElementById("dateDepense").value =
+            new Date().toISOString().slice(0, 10);
+
+    }
+
+    // AJOUTER OU MODIFIER UNE DÉPENSE
+
+    form.addEventListener("submit", function (evenement) {
+
+        evenement.preventDefault();
+
+        const id = document.getElementById("depenseId").value;
+
+        const batimentId =
+            document.getElementById("batimentDepense").value;
+
+        const montantDepense =
+            Number(document.getElementById("montantDepense").value);
+
+        if (batiments.length === 0) {
+
+            alert("Vous devez d'abord enregistrer un bâtiment.");
+
+            return;
+
+        }
+
+        if (!batiments.some(b => String(b.id) === String(batimentId))) {
+
+            alert("Veuillez sélectionner un bâtiment valide.");
+
+            return;
+
+        }
+
+        if (!Number.isFinite(montantDepense) || montantDepense <= 0) {
+
+            alert("Veuillez saisir un montant valide.");
+
+            return;
+
+        }
+
+        const depense = {
+
+            id: id || String(Date.now()),
+
+            libelle: document.getElementById("libelleDepense").value.trim(),
+
+            batimentId: batimentId,
+
+            categorie: document.getElementById("categorieDepense").value,
+
+            montant: montantDepense,
+
+            date: document.getElementById("dateDepense").value,
+
+            fournisseur: document.getElementById("fournisseurDepense").value.trim(),
+
+            modePaiement: document.getElementById("modePaiementDepense").value,
+
+            statut: document.getElementById("statutDepense").value,
+
+            description: document.getElementById("descriptionDepense").value.trim()
+
+        };
+
+        if (id) {
+
+            const index = depenses.findIndex(
+                d => String(d.id) === String(id)
+            );
+
+            if (index !== -1) {
+                depenses[index] = depense;
+            }
+
+            alert("La dépense a été modifiée avec succès.");
+
+        } else {
+
+            depenses.push(depense);
+
+            alert("La dépense a été enregistrée avec succès.");
+
+        }
+
+        enregistrer();
+
+        reinitialiser();
+
+        afficher();
+
+    });
+
+    // MODIFIER OU SUPPRIMER
+
+    document.getElementById("tableauDepenses")
+        .addEventListener("click", function (evenement) {
+
+            const bouton = evenement.target.closest("button[data-action]");
+
+            if (!bouton) return;
+
+            const id = bouton.dataset.id;
+
+            const depense = depenses.find(
+                d => String(d.id) === String(id)
+            );
+
+            if (!depense) return;
+
+            // MODIFIER
+
+            if (bouton.dataset.action === "modifier") {
+
+                document.getElementById("depenseId").value =
+                    depense.id;
+
+                document.getElementById("libelleDepense").value =
+                    depense.libelle || "";
+
+                document.getElementById("batimentDepense").value =
+                    depense.batimentId || "";
+
+                document.getElementById("categorieDepense").value =
+                    depense.categorie || "";
+
+                document.getElementById("montantDepense").value =
+                    depense.montant || 0;
+
+                document.getElementById("dateDepense").value =
+                    depense.date || "";
+
+                document.getElementById("fournisseurDepense").value =
+                    depense.fournisseur || "";
+
+                document.getElementById("modePaiementDepense").value =
+                    depense.modePaiement || "";
+
+                document.getElementById("statutDepense").value =
+                    depense.statut || "Payée";
+
+                document.getElementById("descriptionDepense").value =
+                    depense.description || "";
+
+                document.getElementById("titreDepense").textContent =
+                    "Modifier une dépense";
+
+                document.getElementById("boutonDepense").textContent =
+                    "Enregistrer les modifications";
+
+                document.getElementById("annulerDepense").hidden = false;
+
+                form.scrollIntoView({ behavior: "smooth" });
+
+            }
+
+            // SUPPRIMER
+
+            if (bouton.dataset.action === "supprimer") {
+
+                if (confirm("Voulez-vous vraiment supprimer cette dépense ?")) {
+
+                    depenses = depenses.filter(
+                        d => String(d.id) !== String(id)
+                    );
+
+                    enregistrer();
+
+                    afficher();
+
+                    alert("La dépense a été supprimée.");
+
+                }
+
+            }
+
+        });
+
+    // ANNULER
+
+    document.getElementById("annulerDepense")
+        .addEventListener("click", reinitialiser);
+
+    // RECHERCHE
+
+    document.getElementById("rechercheDepense")
+        .addEventListener("input", function () {
+
+            afficher(this.value);
+
+        });
+
+    // INITIALISATION
+
+    remplirBatiments();
+
+    document.getElementById("dateDepense").value =
+        new Date().toISOString().slice(0, 10);
+
+    afficher();
+
+});
+
+</script>
+
+</body>
+</html>

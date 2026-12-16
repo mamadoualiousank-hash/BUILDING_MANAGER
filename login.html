@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | Building Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h1>BUILDING MANAGER</h1>
+            <p>Connectez-vous à votre espace de gestion</p>
+
+            <form id="formConnexion">
+
+                <label for="identifiant">Identifiant</label>
+                <input
+                    type="text"
+                    id="identifiant"
+                    placeholder="Votre identifiant"
+                    required
+                >
+
+                <label for="motDePasse">Mot de passe</label>
+                <input
+                    type="password"
+                    id="motDePasse"
+                    placeholder="Votre mot de passe"
+                    required
+                >
+
+                <button type="submit">Se connecter</button>
+
+                <p id="messageErreur"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+    <script src="auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <script>
+    if (sessionStorage.getItem("buildingManagerConnecte") !== "oui") {
+        window.location.href = "login.html";
+    }
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Building Manager | Tableau de bord</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .welcome-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 30px;
+            border-radius: 16px;
+            background: linear-gradient(120deg, #1e3a8a, #2563eb);
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .welcome-banner h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-banner p {
+            color: #e0e7ff;
+            max-width: 600px;
+        }
+
+        .banner-icon {
+            font-size: 65px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.05);
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .blue { background: #dbeafe; }
+        .green { background: #dcfce7; }
+        .orange { background: #ffedd5; }
+        .purple { background: #f3e8ff; }
+
+        .stat-card p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            font-size: 21px;
+            margin: 6px 0;
+            color: #1e293b;
+        }
+
+        .stat-card small {
+            color: #94a3b8;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 14px;
+            padding: 23px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.05);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .panel-header h3 {
+            font-size: 17px;
+        }
+
+        .badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .overview-list > div {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f5f9;
+            gap: 10px;
+        }
+
+        .overview-list strong {
+            color: #1e40af;
+        }
+
+        .quick-actions {
+            display: grid;
+            gap: 12px;
+        }
+
+        .quick-action {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            border-radius: 10px;
+            background: #f8fafc;
+            text-decoration: none;
+            color: #1e293b;
+            transition: .2s;
+        }
+
+        .quick-action:hover {
+            background: #eff6ff;
+            transform: translateX(3px);
+        }
+
+        .quick-action > span {
+            font-size: 25px;
+        }
+
+        .quick-action strong,
+        .quick-action small {
+            display: block;
+        }
+
+        .quick-action small {
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .chart-row {
+            margin-bottom: 20px;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+            gap: 10px;
+        }
+
+        .chart-track {
+            height: 13px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .chart-fill {
+            height: 100%;
+            border-radius: 20px;
+            transition: width .4s;
+        }
+
+        .rent-fill { background: #16a34a; }
+        .expense-fill { background: #f97316; }
+
+        .balance-panel {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+        }
+
+        .balance-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1d4ed8;
+            margin-top: 10px;
+        }
+
+        .dashboard-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .dashboard-table th,
+        .dashboard-table td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+        }
+
+        .dashboard-table th {
+            background: #f8fafc;
+        }
+
+        .empty-dashboard {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px 10px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media(max-width: 850px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .welcome-banner {
+                padding: 20px;
+            }
+
+            .welcome-banner h2 {
+                font-size: 19px;
+            }
+
+            .banner-icon {
+                font-size: 40px;
+            }
+
+            .dashboard-table {
+                min-width: 600px;
+            }
+
+            .table-scroll {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- MENU LATÉRAL -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">B</div>
+            <div>
+                <h2>BUILDING</h2>
+                <span>MANAGER</span>
+            </div>
+        </div>
+
+        <div class="menu-title">MENU PRINCIPAL</div>
+
+        <nav class="navigation">
+
+            <a href="index.html" class="nav-link active">
+                <span>▦</span> Tableau de bord
+            </a>
+
+            <a href="pages/batiments.html" class="nav-link">
+                <span>🏢</span> Bâtiments
+            </a>
+
+            <a href="pages/occupants.html" class="nav-link">
+                <span>👥</span> Occupants
+            </a>
+
+            <a href="pages/loyers.html" class="nav-link">
+                <span>💰</span> Loyers et paiements
+            </a>
+
+            <a href="pages/equipements.html" class="nav-link">
+                <span>🛠️</span> Équipements
+            </a>
+
+            <a href="pages/maintenance.html" class="nav-link">
+                <span>🔧</span> Maintenance
+            </a>
+
+            <a href="pages/depenses.html" class="nav-link">
+                <span>📊</span> Dépenses
+            </a>
+
+            <a href="pages/rapports.html" class="nav-link">
+                <span>📑</span> Rapports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-avatar">BM</div>
+            <div>
+                <strong>Administrateur</strong>
+                <small>Gestionnaire</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENU PRINCIPAL -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Tableau de bord</h1>
+                <p>Bienvenue dans votre espace de gestion immobilière.</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-indicator"></span>
+                <span>Administration</span>
+            </div>
+
+        </header>
+
+
+        <!-- BANNIÈRE -->
+
+        <section class="welcome-banner">
+
+            <div>
+                <h2>Bienvenue sur Building Manager 👋</h2>
+
+                <p>
+                    Gérez facilement vos bâtiments, vos occupants,
+                    vos loyers, vos équipements et vos dépenses
+                    depuis une seule plateforme.
+                </p>
+            </div>
+
+            <div class="banner-icon">🏢</div>
+
+        </section>
+
+
+        <!-- STATISTIQUES -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">🏢</div>
+                <div>
+                    <p>Total des bâtiments</p>
+                    <h2 id="totalBatiments">0</h2>
+                    <small>Bâtiments enregistrés</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">👥</div>
+                <div>
+                    <p>Total des occupants</p>
+                    <h2 id="totalOccupants">0</h2>
+                    <small>Occupants enregistrés</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">💰</div>
+                <div>
+                    <p>Loyers encaissés</p>
+                    <h2 id="totalLoyers">0 GNF</h2>
+                    <small>Total des paiements</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">🔧</div>
+                <div>
+                    <p>Interventions</p>
+                    <h2 id="totalMaintenance">0</h2>
+                    <small>Opérations enregistrées</small>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATIONS GÉNÉRALES -->
+
+        <section class="content-grid">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Vue générale</h3>
+                    <span class="badge">En direct</span>
+                </div>
+
+                <p class="panel-description">
+                    Résumé de votre patrimoine immobilier.
+                </p>
+
+                <div class="overview-list">
+
+                    <div>
+                        <span>Équipements enregistrés</span>
+                        <strong id="totalEquipements">0</strong>
+                    </div>
+
+                    <div>
+                        <span>Dépenses enregistrées</span>
+                        <strong id="totalDepenses">0 GNF</strong>
+                    </div>
+
+                    <div>
+                        <span>Paiements enregistrés</span>
+                        <strong id="nombrePaiements">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACCÈS RAPIDE -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Accès rapide</h3>
+                </div>
+
+                <div class="quick-actions">
+
+                    <a href="pages/batiments.html" class="quick-action">
+                        <span>🏢</span>
+                        <div>
+                            <strong>Ajouter un bâtiment</strong>
+                            <small>Enregistrer un nouveau bâtiment</small>
+                        </div>
+                    </a>
+
+                    <a href="pages/occupants.html" class="quick-action">
+                        <span>👤</span>
+                        <div>
+                            <strong>Ajouter un occupant</strong>
+                            <small>Enregistrer un locataire</small>
+                        </div>
+                    </a>
+
+                    <a href="pages/loyers.html" class="quick-action">
+                        <span>💳</span>
+                        <div>
+                            <strong>Enregistrer un loyer</strong>
+                            <small>Suivre les paiements</small>
+                        </div>
+                    </a>
+
+                    <a href="pages/maintenance.html" class="quick-action">
+                        <span>🔧</span>
+                        <div>
+                            <strong>Nouvelle maintenance</strong>
+                            <small>Suivre une intervention</small>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINANCES -->
+
+        <section class="content-grid">
+
+            <div class="panel balance-panel">
+
+                <h3>Solde estimatif</h3>
+
+                <p class="balance-number" id="soldeDashboard">
+                    0 GNF
+                </p>
+
+                <p class="panel-description">
+                    Loyers encaissés moins dépenses payées.
+                </p>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Comparaison financière</h3>
+                </div>
+
+                <div class="chart-row">
+
+                    <div class="chart-label">
+                        <span>Loyers encaissés</span>
+                        <strong id="valeurLoyers">0 GNF</strong>
+                    </div>
+
+                    <div class="chart-track">
+                        <div class="chart-fill rent-fill"
+                             id="barreLoyers"
+                             style="width:0%">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="chart-row">
+
+                    <div class="chart-label">
+                        <span>Dépenses payées</span>
+                        <strong id="valeurDepenses">0 GNF</strong>
+                    </div>
+
+                    <div class="chart-track">
+                        <div class="chart-fill expense-fill"
+                             id="barreDepenses"
+                             style="width:0%">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DERNIÈRES DÉPENSES -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <h3>Dernières dépenses</h3>
+
+                <a href="pages/depenses.html">
+                    Voir tout →
+                </a>
+            </div>
+
+            <div class="table-scroll">
+
+                <table class="dashboard-table">
+
+                    <thead>
+                        <tr>
+                            <th>Libellé</th>
+                            <th>Catégorie</th>
+                            <th>Date</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dernieresDepenses"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="messageDepenses" class="empty-dashboard">
+                Aucune dépense enregistrée pour le moment.
+            </p>
+
+        </section>
+
+
+        <footer class="footer">
+            © 2026 Building Manager — Application de gestion immobilière.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- SCRIPT DU TABLEAU DE BORD -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    function lireDonnees(cle) {
+
+        try {
+
+            const donnees = JSON.parse(
+                localStorage.getItem(cle) || "[]"
+            );
+
+            return Array.isArray(donnees) ? donnees : [];
+
+        } catch (erreur) {
+
+            return [];
+
+        }
+
+    }
+
+    function formatMontant(valeur) {
+
+        return Number(valeur || 0).toLocaleString("fr-FR") + " GNF";
+
+    }
+
+    function securiser(texte) {
+
+        return String(texte ?? "").replace(/[&<>"']/g, function (caractere) {
+
+            const caracteres = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
+
+            return caracteres[caractere];
+
+        });
+
+    }
+
+    function actualiserTableauDeBord() {
+
+        const batiments = lireDonnees("batiments");
+        const occupants = lireDonnees("occupants");
+        const loyers = lireDonnees("loyers");
+        const equipements = lireDonnees("equipements");
+        const maintenances = lireDonnees("maintenances");
+        const depenses = lireDonnees("depenses");
+
+
+        // NOMBRE DE BÂTIMENTS
+
+        document.getElementById("totalBatiments").textContent =
+            batiments.length;
+
+
+        // NOMBRE D'OCCUPANTS
+
+        document.getElementById("totalOccupants").textContent =
+            occupants.length;
+
+
+        // NOMBRE D'ÉQUIPEMENTS
+
+        const totalEquipements = equipements.reduce(
+            (total, equipement) =>
+                total + Number(equipement.quantite || 1),
+            0
+        );
+
+        document.getElementById("totalEquipements").textContent =
+            totalEquipements;
+
+
+        // NOMBRE DE MAINTENANCES
+
+        document.getElementById("totalMaintenance").textContent =
+            maintenances.length;
+
+
+        // LOYERS ENCAISSÉS
+
+        const totalLoyers = loyers.reduce(
+            (total, loyer) =>
+                total + Number(loyer.montantPaye || 0),
+            0
+        );
+
+        document.getElementById("totalLoyers").textContent =
+            formatMontant(totalLoyers);
+
+
+        // NOMBRE DE PAIEMENTS
+
+        const nombrePaiements = loyers.filter(
+            loyer => Number(loyer.montantPaye || 0) > 0
+        ).length;
+
+        document.getElementById("nombrePaiements").textContent =
+            nombrePaiements;
+
+
+        // DÉPENSES
+
+        const totalDepenses = depenses.reduce(
+            (total, depense) =>
+                total + Number(depense.montant || 0),
+            0
+        );
+
+        document.getElementById("totalDepenses").textContent =
+            formatMontant(totalDepenses);
+
+
+        // DÉPENSES PAYÉES
+
+        const depensesPayees = depenses
+            .filter(d => String(d.statut || "").toLowerCase() === "payée")
+            .reduce(
+                (total, d) => total + Number(d.montant || 0),
+                0
+            );
+
+
+        // SOLDE ESTIMATIF
+
+        const solde = totalLoyers - depensesPayees;
+
+        document.getElementById("soldeDashboard").textContent =
+            formatMontant(solde);
+
+
+        // COMPARAISON FINANCIÈRE
+
+        document.getElementById("valeurLoyers").textContent =
+            formatMontant(totalLoyers);
+
+        document.getElementById("valeurDepenses").textContent =
+            formatMontant(depensesPayees);
+
+        const maximum = Math.max(totalLoyers, depensesPayees, 1);
+
+        document.getElementById("barreLoyers").style.width =
+            (totalLoyers / maximum * 100) + "%";
+
+        document.getElementById("barreDepenses").style.width =
+            (depensesPayees / maximum * 100) + "%";
+
+
+        // DERNIÈRES DÉPENSES
+
+        const tableau = document.getElementById("dernieresDepenses");
+
+        const message = document.getElementById("messageDepenses");
+
+        tableau.innerHTML = "";
+
+        const dernieres = [...depenses]
+            .sort((a, b) =>
+                String(b.date || "").localeCompare(String(a.date || ""))
+            )
+            .slice(0, 5);
+
+        message.hidden = dernieres.length > 0;
+
+        dernieres.forEach(function (depense) {
+
+            const ligne = document.createElement("tr");
+
+            ligne.innerHTML = `
+                <td>${securiser(depense.libelle)}</td>
+                <td>${securiser(depense.categorie)}</td>
+                <td>${securiser(depense.date)}</td>
+                <td>${formatMontant(depense.montant)}</td>
+                <td>${securiser(depense.statut)}</td>
+            `;
+
+            tableau.appendChild(ligne);
+
+        });
+
+    }
+
+    actualiserTableauDeBord();
+
+    // Actualisation quand on revient sur le tableau de bord
+
+    window.addEventListener("pageshow", actualiserTableauDeBord);
+
+    // Actualisation après un changement de données dans un autre onglet
+
+    window.addEventListener("storage", actualiserTableauDeBord);
+
+});
+
+</script>
+
+</body>
+</html>
